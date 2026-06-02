@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DemoFlow AI — App Demo Maker for macOS</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0A0A0F; --surface: #14141C; --elevated: #1C1C28;
+      --accent: #6366F1; --accent2: #8B5CF6;
+      --primary: #F8F8FF; --secondary: #8888AA;
+      --border: rgba(255,255,255,0.07); --success: #34D399;
+    }
+    body { background: var(--bg); color: var(--primary); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(10,10,15,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); padding: 0 40px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 0 8px rgba(99,102,241,0.6); }
+    .logo-text { font-size: 15px; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { font-size: 13px; color: var(--secondary); text-decoration: none; }
+    .nav-links a:hover { color: var(--primary); }
+    .hero { padding: 100px 40px 80px; max-width: 760px; margin: 0 auto; text-align: center; }
+    h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 20px; }
+    h1 span { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-sub { font-size: 19px; color: var(--secondary); line-height: 1.6; margin-bottom: 36px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; font-size: 15px; font-weight: 600; padding: 13px 28px; border-radius: 12px; text-decoration: none; }
+    .btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); color: var(--primary); font-size: 15px; font-weight: 500; padding: 13px 28px; border-radius: 12px; text-decoration: none; }
+    .links-section { max-width: 760px; margin: 60px auto 100px; padding: 0 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .link-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 32px; text-decoration: none; transition: border-color 0.2s; }
+    .link-card:hover { border-color: rgba(99,102,241,0.4); }
+    .link-card-icon { font-size: 28px; margin-bottom: 12px; }
+    .link-card h3 { font-size: 17px; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; margin-bottom: 6px; }
+    .link-card p { font-size: 13px; color: var(--secondary); line-height: 1.5; }
+    footer { border-top: 1px solid var(--border); padding: 32px 40px; text-align: center; font-size: 13px; color: var(--secondary); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html">
+    <div class="logo-dot"></div>
+    <span class="logo-text">DemoFlow AI</span>
+  </a>
+  <div class="nav-links">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="support.html">Support</a>
+  </div>
+</nav>
+<div class="hero">
+  <h1>Record your iOS app.<br><span>AI does the rest.</span></h1>
+  <p class="hero-sub">Turn your Xcode Simulator sessions into polished, AI-narrated demo videos — automatically. No video editing skills required.</p>
+  <div class="cta-row">
+    <a class="btn-primary" href="https://apps.apple.com/app/id6773092601" target="_blank">🍎 Download on Mac App Store</a>
+    <a class="btn-secondary" href="support.html">Get Support</a>
+  </div>
+</div>
+<div class="links-section">
+  <a class="link-card" href="support.html">
+    <div class="link-card-icon">💬</div>
+    <h3>Support</h3>
+    <p>FAQ, troubleshooting guides, and direct contact with Jake.</p>
+  </a>
+  <a class="link-card" href="privacy.html">
+    <div class="link-card-icon">🔒</div>
+    <h3>Privacy Policy</h3>
+    <p>How DemoFlow AI handles your data — spoiler: your recordings never leave your Mac.</p>
+  </a>
+</div>
+<footer>
+  <p>© 2026 Jake Dale-Rourke · DemoFlow AI &nbsp;·&nbsp; <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="support.html">Support</a> &nbsp;·&nbsp; <a href="mailto:jakedalerourke@gmail.com">jakedalerourke@gmail.com</a></p>
+</footer>
+</body>
+</html>

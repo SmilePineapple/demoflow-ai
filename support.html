@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support — DemoFlow AI</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0A0A0F;
+      --surface:  #14141C;
+      --elevated: #1C1C28;
+      --accent:   #6366F1;
+      --accent2:  #8B5CF6;
+      --primary:  #F8F8FF;
+      --secondary:#8888AA;
+      --border:   rgba(255,255,255,0.07);
+      --success:  #34D399;
+      --warning:  #FBBF24;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--primary);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,15,0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 8px rgba(99,102,241,0.6);
+    }
+
+    .logo-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-links a.active { color: var(--accent); }
+
+    .hero {
+      padding: 72px 40px 56px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .page-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(99,102,241,0.12);
+      border: 1px solid rgba(99,102,241,0.25);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--secondary);
+      line-height: 1.6;
+    }
+
+    /* Contact card */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.06));
+      border: 1px solid rgba(99,102,241,0.25);
+      border-radius: 20px;
+      padding: 32px 36px;
+      margin: 40px auto 0;
+      max-width: 900px;
+      margin-left: 40px;
+      margin-right: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .contact-card-text h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .contact-card-text p {
+      font-size: 14px;
+      color: var(--secondary);
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+      transition: opacity 0.2s;
+    }
+
+    .contact-btn:hover { opacity: 0.9; text-decoration: none; }
+
+    /* Content layout */
+    .content {
+      max-width: 900px;
+      margin: 56px auto 0;
+      padding: 0 40px 100px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 2px; margin-bottom: 56px; }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      padding: 18px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      user-select: none;
+    }
+
+    .faq-q:hover { background: var(--elevated); }
+
+    .faq-icon {
+      font-size: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+
+    .faq-a {
+      padding: 0 24px 18px;
+      font-size: 14px;
+      color: var(--secondary);
+      line-height: 1.7;
+      display: none;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    .faq-a a { color: var(--accent); }
+    .faq-a strong { color: var(--primary); font-weight: 600; }
+
+    .faq-a ol, .faq-a ul {
+      padding-left: 20px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .faq-a li::marker { color: var(--accent); }
+
+    /* Troubleshooting steps */
+    .steps { display: flex; flex-direction: column; gap: 12px; margin-bottom: 56px; }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .step-body h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .step-body p {
+      font-size: 13px;
+      color: var(--secondary);
+    }
+
+    .step-body code {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 12px;
+      font-family: 'SF Mono', 'Menlo', monospace;
+      color: var(--primary);
+    }
+
+    /* System requirements */
+    .req-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 56px;
+    }
+
+    .req-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 20px;
+    }
+
+    .req-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .req-value {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .req-note {
+      font-size: 12px;
+      color: var(--secondary);
+      margin-top: 3px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    p { color: var(--secondary); margin-bottom: 14px; }
+    p strong { color: var(--primary); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 40px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--secondary);
+    }
+
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">
+    <div class="logo-dot"></div>
+    <span class="logo-text">DemoFlow AI</span>
+  </a>
+  <div class="nav-links">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="support.html" class="active">Support</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="page-tag">💬 Support</div>
+  <h1>We're here to <span>help you ship.</span></h1>
+  <p class="hero-sub">Got a question or running into an issue? Browse the FAQ below or reach out directly — we typically respond within 24 hours.</p>
+</div>
+
+<div class="contact-card">
+  <div class="contact-card-text">
+    <h3>Contact Jake directly</h3>
+    <p>For bugs, feature requests, billing questions, or anything else — email is the fastest route.</p>
+  </div>
+  <a class="contact-btn" href="mailto:jakedalerourke@gmail.com">
+    ✉️ &nbsp;jakedalerourke@gmail.com
+  </a>
+</div>
+
+<div class="content">
+
+  <!-- System Requirements -->
+  <h2>System Requirements</h2>
+  <div class="req-grid">
+    <div class="req-card">
+      <div class="req-label">macOS</div>
+      <div class="req-value">macOS 14 Sonoma</div>
+      <div class="req-note">or later (macOS 26 Tahoe supported)</div>
+    </div>
+    <div class="req-card">
+      <div class="req-label">Processor</div>
+      <div class="req-value">Apple Silicon</div>
+      <div class="req-note">M1 or later recommended</div>
+    </div>
+    <div class="req-card">
+      <div class="req-label">Xcode</div>
+      <div class="req-value">Xcode 15+</div>
+      <div class="req-note">Required for iOS Simulator</div>
+    </div>
+    <div class="req-card">
+      <div class="req-label">Permission</div>
+      <div class="req-value">Screen Recording</div>
+      <div class="req-note">Requested on first launch</div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list">
+
+    <div class="faq-item open">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+        How do I record my first demo?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">
+        <ol>
+          <li>Open <strong>Xcode</strong> and launch an iOS Simulator with your app running</li>
+          <li>Open <strong>DemoFlow AI</strong> — it will automatically detect the Simulator</li>
+          <li>Click <strong>"Start AI Capture"</strong> on the home screen</li>
+          <li>Use your app in the Simulator as you normally would — DemoFlow AI records everything and tracks every tap</li>
+          <li>When done, click <strong>"Stop &amp; Save"</strong></li>
+          <li>Choose a narration tone and click <strong>"Create AI Demo"</strong></li>
+          <li>GPT-4o will analyse your screens, write a script, and generate the demo video automatically</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+        DemoFlow AI says "No Simulator Detected" — what do I do?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">
+        <p>DemoFlow AI requires an iOS Simulator to be <strong>actively running</strong> on screen. Try these steps:</p>
+        <ol>
+          <li>Open Xcode and run your app on a Simulator (or open Simulator.app directly from <code>/Applications/Xcode.app/Contents/Developer/Applications/</code>)</li>
+          <li>Make sure the Simulator window is <strong>visible on screen</strong> — DemoFlow AI detects it via ScreenCaptureKit and requires it to be visible</li>
+          <li>If you have multiple Simulators running, DemoFlow AI will show a picker — select the one you want to record</li>
+          <li>Quit and relaunch DemoFlow AI if the Simulator was opened after the app</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+        Screen Recording permission was denied — how do I fix it?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">
+        <ol>
+          <li>Open <strong>System Settings</strong> on your Mac</li>
+          <li>Go to <strong>Privacy &amp; Security → Screen Recording</strong></li>
+          <li>Find <strong>DemoFlow AI</strong> in the list and toggle it <strong>on</strong></li>
+          <li>Quit and relaunch DemoFlow AI</li>
+        </ol>
+        <p>If DemoFlow AI doesn't appear in the list, try clicking "Start AI Capture" first — this will trigger the permission request dialog.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+        The AI generation failed or timed out — what should I do?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">
+        <p>AI generation requires an internet connection to reach the OpenAI API. Common causes of failure:</p>
+        <ul>
+          <li><strong>No internet connection</strong> — check your connection and try again</li>
+          <li><strong>OpenAI API outage</strong> — check <a href="https://status.openai.com" target="_blank">status.openai.com</a></li>
+          <li><strong>Recording too long</strong> — very long recordings (10+ minutes) may time out. Try shorter, focused recordings of 1–3 minutes for best results</li>
+          <li><strong>API key issue</strong> — if you added your own API key in Settings, verify it is valid at <a href="https://platform.openai.com" target="_blank">platform.openai.com</a></li>
+        </ul>
+        <p>After fixing the underlying issue, go back to the Home screen, select your project, and click <strong>"Open in Editor"</strong> to regenerate.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+        How do I upgrade to Pro?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">
+        <p>Pro unlocks unlimited AI generations, AI voice narration, cinematic zoom effects, all export formats (App Store Preview, TikTok, LinkedIn, Product Hunt, GIF), and logo branding.</p>
+        <ol>
+          <li>In DemoFlow AI, click any Pro-locked feature (shown with a 👑 badge)</li>
+          <li>The upgrade sheet will appear with monthly (£9.99/month) and annual (£79.99/year) options</li>
+          <li>Choose your plan — payment is processed securely by Apple</li>
+          <li>Pro features activate instantly after purchase</li>
+        </ol>
+        <p>You can also upgrade via <strong>Settings → Subscription</strong>.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+        How do I restore a Pro purchase on a new Mac?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">
+        <p>Your Pro subscription is tied to your Apple ID. To restore on a new Mac:</p>
+        <ol>
+          <li>Install DemoFlow AI from the Mac App Store (sign in with the same Apple ID that purchased Pro)</li>
+          <li>Open the app — it will check your entitlements automatically on launch</li>
+          <li>If Pro is not restored automatically, go to <strong>Settings → Subscription → Restore Purchases</strong></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+        Where are my recording and export files saved?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">
+        <p>All files are stored locally on your Mac:</p>
+        <ul>
+          <li><strong>Recordings &amp; projects:</strong> <code>~/Library/Application Support/DemoFlow AI/recordings/</code></li>
+          <li><strong>Exported videos:</strong> Saved to a location you choose via the Export sheet, or the default export location set in Settings</li>
+        </ul>
+        <p>To access Application Support: in Finder, hold <strong>Option</strong> and click <strong>Go → Library</strong>.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+        The exported video looks different from the editor preview — why?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">
+        <p>The editor preview renders in real-time and may appear slightly different from the final export in a few edge cases:</p>
+        <ul>
+          <li>The preview player uses your Mac's display resolution; the export renders at the full preset resolution (e.g. 1920×1080)</li>
+          <li>Background colours and gradients may appear very slightly different between preview and export due to colour space handling</li>
+          <li>If the voice narration timing seems off in the export, try toggling <strong>Regenerate All Voice</strong> in the Editor toolbar to re-sync</li>
+        </ul>
+        <p>If you notice a significant discrepancy, please <a href="mailto:jakedalerourke@gmail.com">contact support</a> with a description and we'll investigate.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+        Does DemoFlow AI work with iPad Simulator?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">
+        <p>Yes — DemoFlow AI works with <strong>any iOS or iPadOS Simulator</strong> running in Xcode, regardless of device type (iPhone, iPad, Apple Watch). The recording automatically adapts to the Simulator window size and orientation.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+        Can I cancel my Pro subscription?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">
+        <p>Yes — cancel anytime with no lock-in. To cancel:</p>
+        <ol>
+          <li>Open <strong>System Settings → Apple ID → Subscriptions</strong></li>
+          <li>Find <strong>DemoFlow AI Pro</strong> and click <strong>Cancel Subscription</strong></li>
+        </ol>
+        <p>You'll retain Pro access until the end of your current billing period. Alternatively, manage subscriptions at <a href="https://apps.apple.com/account/subscriptions" target="_blank">apps.apple.com/account/subscriptions</a>.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Troubleshooting -->
+  <h2>Common Troubleshooting Steps</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Restart DemoFlow AI</h4>
+        <p>Quit the app completely (⌘Q) and relaunch. Many transient issues resolve with a clean restart.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Check Screen Recording permission</h4>
+        <p>System Settings → Privacy &amp; Security → Screen Recording → ensure DemoFlow AI is toggled on.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Check your internet connection</h4>
+        <p>AI generation requires internet access to reach the OpenAI API. A stable connection is needed for generation but not for editing or export.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Update to the latest version</h4>
+        <p>Open the Mac App Store → Updates → ensure DemoFlow AI is up to date.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h4>Still stuck? Email us</h4>
+        <p>Send a description of the issue to <a href="mailto:jakedalerourke@gmail.com">jakedalerourke@gmail.com</a> and we'll get back to you within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Jake Dale-Rourke · DemoFlow AI &nbsp;·&nbsp; <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="support.html">Support</a></p>
+</footer>
+
+<script>
+  // Open first FAQ by default — already set via class, just handle clicks
+</script>
+
+</body>
+</html>
